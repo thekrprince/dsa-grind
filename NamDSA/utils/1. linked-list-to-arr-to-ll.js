@@ -30,3 +30,29 @@ export function listToArray(head) {
 
     return result;
 }
+
+// Converts and array to Cyclic Linked List
+function arrayToCyclicList(arr, pos = -1) {
+    if (arr.length === 0) return null;
+
+    let head = new ListNode(arr[0]);
+    let current = head;
+    let cycleTargetNode = (pos === 0) ? head : null;
+
+    for (let i = 1; i < arr.length; i++) {
+        current.next = new ListNode(arr[i]);
+        current = current.next;
+
+        // Save reference to the node at index `pos`
+        if (i === pos) {
+            cycleTargetNode = current;
+        }
+    }
+
+    // Connect the tail's `.next` back to `cycleTargetNode`
+    if (pos !== -1 && cycleTargetNode !== null) {
+        current.next = cycleTargetNode;
+    }
+
+    return head;
+}
