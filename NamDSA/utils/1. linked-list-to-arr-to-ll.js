@@ -32,7 +32,7 @@ export function listToArray(head) {
 }
 
 // Converts and array to Cyclic Linked List
-function arrayToCyclicList(arr, pos = -1) {
+export function arrayToCyclicList(arr, pos = -1) {
     if (arr.length === 0) return null;
 
     let head = new ListNode(arr[0]);
