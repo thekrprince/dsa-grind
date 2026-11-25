@@ -7,6 +7,7 @@ function ListNode(val, next) {
   this.next = (next === undefined ? null: next);
 }
 
+// Solved using one pass
 let removeNthFromEnd = function(head, n) {
   let sentinel = new ListNode();
   sentinel.next = head;
