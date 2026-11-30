@@ -58,7 +58,26 @@ class DoublyLinkedList {
 		}
 	}
 
-	deleteAtIndex(val, i) {}
+	deleteAtIndex(index) {
+		if (index < 0 || index > this.size) return;
+
+		if (index === 0) {
+			this.head = this.head.next;
+			if (this.head) {
+				this.head.prev = null;
+			}
+		} else {
+			let curr = this.head;
+			for (let i = 0; i < index; i++) {
+				curr = curr.next;
+			}
+			curr.prev.next = curr.next;
+			if (curr.next) {
+				curr.next.prev = curr.prev;
+			}
+		}
+		this.size--;
+	}
 
 	// Prints forward AND backward to verify `.prev` pointers are intact!
 	print() {
@@ -89,4 +108,6 @@ const dll = new DoublyLinkedList();
 dll.addAtHead(30);
 dll.addAtTail(40);
 dll.addAtIndex(10, 1);
+dll.print();
+dll.deleteAtIndex(1);
 dll.print();
